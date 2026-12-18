@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConduitWorkbench from '../components/ConduitWorkbench.astro';
+import AffiliateShowcase from '../components/AffiliateShowcase.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'How do I share a specific conduit bend layout with my crew?',
+    a: 'Click "Copy Share Link" or "Download 1200×630 Jobsite Card (PNG)" inside the workbench toolbar. Every parameter (bend mode, trade size, angle, and height) encodes directly into the URL for instant reloading on any phone.'
+  },
+  {
+    q: 'Can I embed this conduit bending calculator on an electrical contractor site?',
+    a: 'Yes. Click the "<> Embed" button in the toolbar to copy a clean iframe snippet using ?embed=1 mode with zero navigation chrome.'
+  },
+  {
+    q: 'Which bender brands match these take-up deduct values?',
+    a: 'Our EMT deducts (5", 6", 8", 11") and IMC/Rigid deducts (6", 8", 11", 12") match standard American cast-iron and aluminum hand benders from Klein Tools, IDEAL Industries, and Greenlee.'
+  }
+];
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${SITE.name} Interactive Studio`,
+  url: `${SITE.url}/calculator/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  description: 'Full-screen interactive electrician conduit bending calculator with 1/16-inch tape marks, live SVG blueprint diagrams, and NEC 360-degree tracking.',
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculator', item: `${SITE.url}/calculator/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Interactive Conduit Bend Calculator (EMT, IMC, Rigid)"
+  description="Full-screen NEC conduit bending workbench for offsets, 90° stubs, 3-pt/4-pt saddles, and rolling offsets with 1/16-in tape marks and PNG jobsite cards."
+  canonical={`${SITE.url}/calculator/`}
+  jsonLd={[appLd, breadcrumbLd, faqLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 space-y-10" data-track-sec="calculator_studio">
+    <header class="space-y-2.5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs" style="color:var(--muted)">
+        <a href="/" class="hover:text-[var(--ink)]">Home</a>
+        <span>/</span>
+        <span class="text-accent-readable">Calculator</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-medium tracking-tight" style="color:var(--ink)">
+        Interactive Conduit Bending Calculator Studio
+      </h1>
+      <p class="text-sm sm:text-base max-w-3xl" style="color:var(--muted)">
+        Select any of the 5 NEC bend modes below, set your conduit type (EMT, IMC, or Rigid) and trade size (1/2&quot; to 1-1/4&quot;), and read exact 1/16&quot; tape marks directly off the live SVG blueprint.
+      </p>
+    </header>
+
+    <ConduitWorkbench initialMode="offset" initialSize="3-4" initialType="EMT" initialAngle={30} initialOffset={6} />
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="ui-card p-5 space-y-3">
+        <h2 class="text-xl font-medium" style="color:var(--ink)">Master Formula Cheat Sheet (NEC 2026)</h2>
+        <div class="overflow-x-auto">
+          <table class="sb-table">
+            <thead>
+              <tr>
+                <th>Bend Type</th>
+                <th>Core Formula</th>
+                <th>Total Degrees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-mono text-accent-readable">Offset</td><td class="font-mono text-xs">Spacing = H × Mult · Shrink = H × Shrink/in</td><td class="font-mono text-xs">2 × θ (60° @ 30°)</td></tr>
+              <tr><td class="font-mono text-accent-readable">90° Stub</td><td class="font-mono text-xs">Mark = Stub Height − Deduct (5&quot;, 6&quot;, 8&quot;, 11&quot;)</td><td class="font-mono text-xs">90°</td></tr>
+              <tr><td class="font-mono text-accent-readable">3-Pt Saddle</td><td class="font-mono text-xs">Center = Dist + 3/16&quot;/in · Outer = ±2.5 × H</td><td class="font-mono text-xs">90° (45°/22.5°)</td></tr>
+              <tr><td class="font-mono text-accent-readable">4-Pt Saddle</td><td class="font-mono text-xs">Two offsets separated by Obstacle Width</td><td class="font-mono text-xs">4 × θ (120° @ 30°)</td></tr>
+              <tr><td class="font-mono text-accent-readable">Rolling Offset</td><td class="font-mono text-xs">True Offset = √(Rise² + Roll²) × Mult</td><td class="font-mono text-xs">2 × θ (60° @ 30°)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ui-card p-5 space-y-3">
+        <h2 class="text-xl font-medium" style="color:var(--ink)">Field Verification, Limitations &amp; NEC 360° Checklist</h2>
+        <ul class="space-y-2 text-sm leading-relaxed" style="color:var(--muted)">
+          <li class="flex items-start gap-2"><span class="font-mono text-accent-readable">▸</span><span>Verify total run bends stay at or below 360° between pull boxes per <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer" class="underline text-accent-readable">NFPA 70 (NEC)</a> § 358.26, § 342.26, and § 344.26.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono text-accent-readable">▸</span><span>Always confirm 1/2&quot; and 3/4&quot; IMC/Rigid use the next EMT shoe size up (6&quot; and 8&quot; deducts).</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono text-accent-readable">▸</span><span><strong style="color:var(--ink)">Who Should Skip:</strong> Do not apply hand-bender deducts to hydraulic power benders (Greenlee 555/854), Chicago benders, or PVC heat bends — always follow the machine shoe chart and local AHJ rules.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono text-accent-readable">▸</span><span>Check <a href="/charts/nec-conduit-fill-chart/" class="underline text-accent-readable">NEC 40% Conduit Fill</a> (max 9 #12 THHN in 1/2&quot; EMT, 16 #12 THHN in 3/4&quot; EMT) before bending.</span></li>
+        </ul>
+        <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color:var(--border)">
+          <a href="/bends/offset/" class="ui-btn-primary spring-press px-3 py-1.5 text-xs font-mono">Offset Guide →</a>
+          <a href="/charts/offset-multiplier-chart/" class="ui-btn-outline spring-press px-3 py-1.5 text-xs font-mono">Multiplier Chart</a>
+          <a href="/sizes/3-4-inch-emt/" class="ui-btn-outline spring-press px-3 py-1.5 text-xs font-mono">3/4&quot; EMT Specs</a>
+          <a href="/guides/how-to-bend-3-point-saddle/" class="ui-btn-outline spring-press px-3 py-1.5 text-xs font-mono">3-Pt Saddle Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <AffiliateShowcase
+      heading="Jobsite Benders & Layout Tools (2026)"
+      sourceTag="calculator_studio"
+      compact={true}
+    />
+
+    <section class="space-y-3">
+      <h2 class="text-2xl font-medium" style="color:var(--ink)">Calculator FAQ</h2>
+      <div class="space-y-2.5">
+        {faqs.map((faq) => (
+          <details class="ui-card p-4">
+            <summary class="cursor-pointer font-medium text-sm sm:text-base flex items-center justify-between gap-4" style="color:var(--ink)">
+              <span>{faq.q}</span>
+              <span class="font-mono text-accent-readable shrink-0">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed" style="color:var(--muted)">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

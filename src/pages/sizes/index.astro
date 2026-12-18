@@ -1,0 +1,46 @@
+---
+import ConduitHubPage from '../../components/ConduitHubPage.astro';
+import { SIZES_DOCS } from '../../data/sizes-data';
+---
+
+<ConduitHubPage
+  path="/sizes/"
+  title="EMT Conduit Sizes: 1/2 to 1-1/4-In Deduct and Fill"
+  description="Compare 1/2-in, 3/4-in, 1-in, and 1-1/4-in EMT conduit bending specs: 90° deducts, bend gain, OD/ID dimensions, NEC min bend radius, and 40% THHN fill."
+  h1="EMT Conduit Trade Size Specs (1/2&quot; – 1-1/4&quot;)"
+  badge="NEC Article 358 · Chapter 9 Table 4"
+  quickAnswer="Compare exact 90-degree stub deducts, bend gain, outside/inside diameters, NEC minimum bend radii, and 40% THHN conductor fill counts across all four hand-bent EMT trade sizes."
+  docs={SIZES_DOCS}
+  table={{
+    caption: 'Complete EMT Trade Size Specification Matrix (1/2" to 1-1/4")',
+    headers: ['Trade Size', '90° Deduct', '90° Gain', 'OD / ID (in)', 'NEC Min Radius', 'Max #12 THHN'],
+    rows: [
+      ['1/2" (16 mm)', '5" (127.0 mm)', '2-5/8" (2.63")', '0.706" / 0.622"', '4" (101.6 mm)', '9 wires (0.122 sq in)'],
+      ['3/4" (21 mm)', '6" (152.4 mm)', '3-1/4" (3.25")', '0.922" / 0.824"', '5" (127.0 mm)', '16 wires (0.213 sq in)'],
+      ['1" (27 mm)', '8" (203.2 mm)', '4-1/4" (4.25")', '1.163" / 1.049"', '6" (152.4 mm)', '26 wires (0.346 sq in)'],
+      ['1-1/4" (35 mm)', '11" (279.4 mm)', '5-3/4" (5.75")', '1.510" / 1.380"', '8" (203.2 mm)', '45 wires (0.598 sq in)'],
+    ],
+  }}
+  introParagraphs={[
+    'Choosing the right EMT trade size affects bender shoe selection, stub-up deduct, structural strapping intervals, and how easily conductors pull through 270° to 360° runs. Under NEC Article 358, EMT trade sizes 1/2-inch through 1-1/4-inch cover virtually all commercial branch-circuit and light feeder hand-bending work.',
+    'Because IMC and Rigid (RMC) conduits share thicker IPS outer diameters, remember the one-size-up hand-bender pairing: a 3/4-inch EMT shoe bends 1/2-inch Rigid, a 1-inch EMT shoe bends 3/4-inch Rigid, and a 1-1/4-inch EMT shoe bends 1-inch Rigid.'
+  ]}
+  takeaways={[
+    '3/4-inch EMT provides 75% more internal wire area than 1/2-inch EMT (0.533 vs 0.304 sq in) with nearly identical bending speed.',
+    'Minimum practical 90-degree stub height is always Deduct + 2 inches (7", 8", 10", and 13" across 1/2" to 1-1/4" EMT).',
+    'Support all EMT trade sizes within 3 feet of every box or enclosure and at least every 10 feet along runs per NEC § 358.30.',
+    'On 1-inch and 1-1/4-inch EMT, prefer 22.5° offsets and floor-level bending with full heel weight to prevent throat kinks.',
+    'Always ream cut EMT ends before installing set-screw or compression connectors to avoid slicing THHN insulation.'
+  ]}
+  copySummary="EMT Sizes: 1/2 (5 in deduct, 9x#12), 3/4 (6 in deduct, 16x#12), 1 (8 in deduct, 26x#12), 1-1/4 (11 in deduct, 45x#12)."
+  faqs={[
+    {
+      q: 'What is the largest EMT conduit you can bend with a hand bender?',
+      a: '1-1/4-inch EMT (11-inch deduct) is the largest trade size with a standard hand bender. 1-1/2-inch and larger EMT requires a mechanical Chicago bender, electric Greenlee 555, or hydraulic bender.'
+    },
+    {
+      q: 'How far apart must EMT conduit straps be placed under NEC 358.30?',
+      a: 'NEC § 358.30 requires EMT to be securely fastened within 3 feet (900 mm) of every outlet box, junction box, cabinet, or conduit body, and at intervals not exceeding 10 feet (3 m) along straight runs.'
+    }
+  ]}
+/>

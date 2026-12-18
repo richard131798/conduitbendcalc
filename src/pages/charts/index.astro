@@ -1,0 +1,47 @@
+---
+import ConduitHubPage from '../../components/ConduitHubPage.astro';
+import { CHARTS_DOCS } from '../../data/charts-data';
+---
+
+<ConduitHubPage
+  path="/charts/"
+  title="Electrician Conduit Bending Charts: Multipliers, Fill"
+  description="Printable NEC 2026 conduit bending charts: offset multipliers (10°–60°), EMT/IMC/Rigid stub deducts, shrinkage fractions, and 40% THHN conduit fill."
+  h1="Electrician Conduit Bending Reference Charts"
+  badge="Printable NEC 2026 Charts · Klein / IDEAL / Greenlee"
+  quickAnswer="Access verified electrician reference tables for offset multipliers (6.0× to 1.2×), 90° stub-up deducts (5&quot; to 12&quot;), shrinkage per inch (1/16&quot; to 1/2&quot;), and NEC Chapter 9 40% THHN conduit fill."
+  docs={CHARTS_DOCS}
+  table={{
+    caption: 'Quick-Scan Electrician Pocket Chart (Angles, Deducts & Fill)',
+    headers: ['Reference Metric', '10° / 1/2" EMT', '22.5° / 3/4" EMT', '30° / 1" EMT', '45° / 1-1/4" EMT'],
+    rows: [
+      ['Offset Multiplier', '6.0× (5.759)', '2.6× (2.613)', '2.0× (2.000)', '1.4× (1.414)'],
+      ['Shrinkage / Inch', '1/16" (0.0625")', '3/16" (0.1875")', '1/4" (0.2500")', '3/8" (0.3750")'],
+      ['EMT 90° Deduct', '5" (127.0 mm)', '6" (152.4 mm)', '8" (203.2 mm)', '11" (279.4 mm)'],
+      ['IMC/RMC 90° Deduct', '6" (152.4 mm)', '8" (203.2 mm)', '11" (279.4 mm)', '12" (304.8 mm)'],
+      ['Max #12 THHN (40%)', '9 conductors', '16 conductors', '26 conductors', '45 conductors'],
+    ],
+  }}
+  introParagraphs={[
+    'Accurate conduit layout starts with verified reference numbers. These four master charts consolidate NEC NFPA 70 Chapter 9 Table 1 (conduit fill percentages), Table 2 (minimum bend radii), Table 4 (EMT internal cross-sectional areas), and Annex C Table C.1 (THHN conductor limits) alongside standard American hand-bender shoe dimensions.',
+    'Every chart includes both 1/16-inch fractional tape measurements and decimal/metric equivalents so apprentices, journeymen, and electrical estimators can verify bend geometry on phones or print clean shop copies without clutter.'
+  ]}
+  takeaways={[
+    'Memorize 30° = 2.0× multiplier / 1/4" shrink and 22.5° = 2.6× multiplier / 3/16" shrink for 90% of daily commercial work.',
+    'Standard EMT deducts (5", 6", 8", 11") apply across Klein, IDEAL, and Greenlee hand benders; mechanical benders require checking the shoe stamp.',
+    'Always add shrinkage to the distance from your starting coupling to the obstacle edge — never subtract it.',
+    'NEC 40% fill applies to 3+ conductors; 2 conductors are strictly capped at 31% to prevent jam-ratio wedging inside 90° bends.',
+    'Use the interactive calculator to export a 1200×630 PNG jobsite bend card for any custom offset or saddle.'
+  ]}
+  copySummary="Pocket Chart: Multipliers 10°=6.0, 22.5°=2.6, 30°=2.0, 45°=1.4, 60°=1.2. Shrink/in: 1/16, 3/16, 1/4, 3/8, 1/2. EMT Deducts: 1/2=5, 3/4=6, 1=8, 1-1/4=11 inches."
+  faqs={[
+    {
+      q: 'Are these charts compliant with the 2026 NEC NFPA 70 code?',
+      a: 'Yes. All conduit fill percentages (53% / 31% / 40%), EMT internal areas, minimum bend radii, and 360-degree pull-point bend limits follow NEC NFPA 70 Chapter 9 and Article 358.'
+    },
+    {
+      q: 'Do hand-bender deduct charts work for electric Greenlee 555 benders?',
+      a: 'No. Hand-bender deducts (5", 6", 8", 11") apply to standard hand shoes. Electric and hydraulic benders use larger shoe radii and require reading the take-up stamped directly on that specific shoe.'
+    }
+  ]}
+/>

@@ -1,0 +1,15 @@
+---
+import ConduitArticlePage from '../../components/ConduitArticlePage.astro';
+import { BENDS_DOCS } from '../../data/bends-data';
+
+export function getStaticPaths() {
+  return BENDS_DOCS.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+---
+
+<ConduitArticlePage doc={doc} />

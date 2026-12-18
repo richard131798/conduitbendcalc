@@ -1,0 +1,47 @@
+---
+import ConduitHubPage from '../../components/ConduitHubPage.astro';
+import { BENDS_DOCS } from '../../data/bends-data';
+---
+
+<ConduitHubPage
+  path="/bends/"
+  title="5 Conduit Bend Calculators: Offset, Stub and Saddles"
+  description="Explore all 5 NEC conduit bend calculators: offsets, 90-degree stub-ups, 3-point saddles, 4-point saddles, and rolling offsets with 1/16-in tape marks."
+  h1="Conduit Bend Calculators & Field Layouts"
+  badge="5 Core Bend Modes · NEC NFPA 70"
+  quickAnswer="Master all five daily electrician conduit bends with exact 1/16-inch tape-measure marks, shrinkage compensation, and Klein/IDEAL/Greenlee shoe alignment points."
+  docs={BENDS_DOCS}
+  table={{
+    caption: 'Master Comparison of All 5 Conduit Bend Types (2026)',
+    headers: ['Bend Mode', 'Primary Formula', 'Standard Angle', 'Total Degrees', 'Best Jobsite Use'],
+    rows: [
+      ['Offset Bend', 'Spacing = Offset × Mult', '30° (2.0×) / 22.5° (2.6×)', '60° / 45°', 'Panel knockouts, wall-to-strut shifts'],
+      ['90° Stub-Up', 'Mark = Stub − Deduct', '90° (5", 6", 8", 11" deduct)', '90°', 'Floor-to-wall turns, panel risers'],
+      ['3-Point Saddle', 'Center + 3/16"/in · ±2.5× H', '45° Center / 22.5° Outer', '90° (120° @ 60°)', 'Crossing single round pipes ≤ 4"'],
+      ['4-Point Saddle', 'Two back-to-back offsets', '22.5° or 30°', '90° / 120°', 'Wide HVAC ducts, I-beams, cable trays'],
+      ['Rolling Offset', 'True = √(Rise² + Roll²)', '30° (2.0×) / 22.5° (2.6×)', '60° / 45°', 'Simultaneous vertical + horizontal shift'],
+    ],
+  }}
+  introParagraphs={[
+    'Every commercial and industrial conduit installation relies on five fundamental bend geometries: standard offsets (10°–60°), 90-degree stub-ups (5", 6", 8", 11" EMT deducts), 3-point saddles (45°/22.5° or 60°/30°), 4-point saddles (90°–120° total), and 3D rolling offsets. Selecting the right bend for each obstacle minimizes total bend degrees under the NEC 360° rule, cuts wire-pulling friction, and eliminates wasted 10-ft sticks of EMT.',
+    'All five calculators on ConduitBendCalc follow NEC NFPA 70 Chapter 9 tolerances (40% fill, minimum bend radii 4"–8") and standardized American hand-bender shoe markings (Klein Tools, IDEAL Industries, and Greenlee). Every layout automatically converts raw decimal trigonometry into nearest 1/16-inch (0.0625") tape-measure fractions so you can mark pipe directly on the ladder.'
+  ]}
+  takeaways={[
+    'Keep cumulative bends at or below 360° between pull points under NEC § 358.26 (EMT), § 342.26 (IMC), and § 344.26 (RMC).',
+    'Use 30° offsets (2.0× multiplier, 1/4"/in shrink) as your default on 1/2" and 3/4" EMT; step down to 22.5° on 1" and 1-1/4" feeders.',
+    'Always bend the 45° center mark FIRST on the Rim Notch when forming a 3-point saddle.',
+    'Use a rolling offset instead of two separate offsets whenever a conduit shifts both vertically and horizontally — it saves 60° of NEC allowance.',
+    'Switch from a 3-point saddle to a 4-point saddle whenever the obstacle is wider than 4 inches or has flat square corners.'
+  ]}
+  copySummary="ConduitBendCalc 5 Bend Modes: Offset (H*Mult), 90° Stub (Stub-Deduct), 3-Pt Saddle (Center+3/16/in, Outer ±2.5*H), 4-Pt Saddle (2x Offsets + Width), Rolling Offset (sqrt(Rise^2+Roll^2)*Mult)."
+  faqs={[
+    {
+      q: 'Which conduit bend uses the fewest NEC degrees?',
+      a: 'A shallow 10° or 22.5° offset uses only 20° or 45° total, whereas a 30° offset uses 60°, a 90° stub or 45° 3-point saddle uses 90°, and a 30° 4-point saddle uses 120°.'
+    },
+    {
+      q: 'Do all five bend modes work for IMC and Rigid conduit?',
+      a: 'Yes. Select EMT, IMC, or Rigid (RMC) in the workbench to automatically apply the exact take-up deduct (6", 8", 11", or 12") while keeping angle multipliers identical.'
+    }
+  ]}
+/>

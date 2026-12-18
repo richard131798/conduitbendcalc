@@ -1,0 +1,46 @@
+---
+import ConduitHubPage from '../../components/ConduitHubPage.astro';
+import { CHARTS_DOCS } from '../../data/charts-data';
+import { SIZES_DOCS } from '../../data/sizes-data';
+---
+
+<ConduitHubPage
+  path="/specs/"
+  title="NEC Conduit Bending Specs: Chapter 9, EMT, Rigid (2026)"
+  description="Complete NEC NFPA 70 Chapter 9 conduit bending specs: 360° bend limits, Table 1 40% fill, Table 2 bend radii, and Klein/IDEAL/Greenlee shoe take-ups."
+  h1="NEC Conduit Bending Technical Specifications"
+  badge="NFPA 70 Chapter 9 · Articles 358 / 342 / 344"
+  quickAnswer="Reference verified NEC 2026 conduit specifications covering 360-degree bend limits (§ 358.26), 40% conductor fill (Chapter 9 Table 1), minimum bend radii (Table 2), and standardized hand-bender shoe take-ups."
+  docs={[...CHARTS_DOCS, ...SIZES_DOCS.slice(0, 2)]}
+  table={{
+    caption: 'NEC NFPA 70 Metallic Conduit Bending Code Summary (2026)',
+    headers: ['Conduit Type', 'NEC Article', 'Max Bends / Run', 'Support Interval', '1/2" – 1-1/4" Deducts'],
+    rows: [
+      ['EMT (Thin-Wall)', 'Article 358', '360° (§ 358.26)', 'Within 3 ft of box, every 10 ft', '5", 6", 8", 11"'],
+      ['IMC (Intermediate)', 'Article 342', '360° (§ 342.26)', 'Within 3 ft of box, every 10 ft', '6", 8", 11", 12"'],
+      ['RMC (Rigid Steel)', 'Article 344', '360° (§ 344.26)', 'Within 3 ft of box, every 10 ft', '6", 8", 11", 12"'],
+    ],
+  }}
+  introParagraphs={[
+    'This technical specification hub aggregates all NEC NFPA 70 dimensional tables and standardized bender geometry referenced by the ConduitBendCalc engine. Every number is cross-checked against NEC Chapter 9 (Tables 1, 2, 4, and 5), Annex C (Table C.1), and Klein Tools / IDEAL / Greenlee cast-iron hand bender catalogs.',
+    'Dynamic field guides and specialized articles published from HQ also index under our Guides and Specs directories so electricians and AI agents can retrieve deterministic, verifiable conduit specifications without signup.'
+  ]}
+  takeaways={[
+    'NEC § 358.26, § 342.26, and § 344.26 all cap total bends between pull points at 360° (equivalent to four 90° quarter bends).',
+    'NEC § 358.24 prohibits kinks or bends that materially reduce the internal cross-sectional diameter of EMT.',
+    'NEC Chapter 9 Table 1 enforces 53% max fill for 1 wire, 31% for 2 wires (jam-ratio guard), and 40% for 3+ wires.',
+    'Minimum centerline bend radius (Chapter 9 Table 2) scales from 4 inches (1/2") to 5 inches (3/4"), 6 inches (1"), and 8 inches (1-1/4").',
+    'All calculations are also accessible programmatically via our read-only MCP endpoint at /mcp (calculate_conduit_bend).'
+  ]}
+  copySummary="NEC 2026 Conduit Specs: Max 360° bends/run (§358.26/342.26/344.26). Fill: 53% (1w), 31% (2w), 40% (3+w). EMT Deducts: 5, 6, 8, 11 in. IMC/RMC Deducts: 6, 8, 11, 12 in."
+  faqs={[
+    {
+      q: 'What NEC section covers the 360-degree bend limit for EMT?',
+      a: 'NEC NFPA 70 § 358.26 limits EMT conduit runs to not more than the equivalent of four quarter bends (360 degrees total) between pull points such as boxes or conduit bodies.'
+    },
+    {
+      q: 'Does ConduitBendCalc offer a read-only API or MCP tool for AI agents?',
+      a: 'Yes. ConduitBendCalc exposes a read-only Streamable HTTP MCP endpoint at /mcp with the calculate_conduit_bend tool and discovery metadata at /.well-known/ai-catalog.json.'
+    }
+  ]}
+/>

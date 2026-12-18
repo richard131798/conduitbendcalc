@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const aboutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `About ${SITE.name}`,
+  url: `${SITE.url}/about/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/brand-icon-512.png`,
+    email: SITE.email,
+    description: SITE.description,
+  },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about/` },
+  ],
+};
+---
+<BaseLayout
+  title={`About ${SITE.name}`}
+  description={`About ${SITE.name}: browser-local NEC conduit bending calculator and 1/16-inch tape-mark workbench for electricians.`}
+  jsonLd={[aboutLd, breadcrumbLd]}
+>
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 space-y-6 text-sm leading-relaxed" style="color:var(--muted)">
+    <div class="space-y-2">
+      <div class="font-mono text-[11px] uppercase tracking-wider text-accent-readable">
+        NEC 2023 Verified · Browser-Local Engineering Reference
+      </div>
+      <h1 class="text-3xl font-medium" style="color:var(--ink)">About {SITE.name}</h1>
+    </div>
+
+    <p>{SITE.name} is an independent, browser-local electrician conduit bending workbench engineered so commercial wiremen, apprentices, and estimators can lay out EMT, IMC, and Rigid conduit bends in seconds without paid mobile subscriptions or signups.</p>
+
+    <div class="ui-card p-5 space-y-3">
+      <h2 class="text-lg font-medium" style="color:var(--ink)">Transparent Formulas &amp; Calibration Methodology</h2>
+      <ul class="space-y-2 list-disc pl-5">
+        <li><strong style="color:var(--ink)">Offset &amp; Rolling Trigonometry:</strong> Center-to-center spacing uses exact <code>csc(θ)</code> multipliers (<code>6.0×</code> @ 10°, <code>2.6×</code> @ 22.5°, <code>2.0×</code> @ 30°, <code>1.4×</code> @ 45°, <code>1.2×</code> @ 60°), with shrinkage computed via <code>H × (csc(θ) − cot(θ))</code> and rounded to the nearest <code>1/16"</code> tape mark.</li>
+        <li><strong style="color:var(--ink)">90° Stub Deduct &amp; Gain:</strong> Matched to standard US cast-iron and aluminum hand benders (EMT: <code>5"</code>, <code>6"</code>, <code>8"</code>, <code>11"</code>; IMC/Rigid: <code>6"</code>, <code>8"</code>, <code>11"</code>, <code>12"</code>).</li>
+        <li><strong style="color:var(--ink)">10-Inch Field Calibration Check:</strong> Before cutting production racks, bend a scrap 90° stub at a 10" mark and measure the outside finished stub height. Subtracting 10" gives your exact worn shoe take-up to ±1/16".</li>
+      </ul>
+    </div>
+
+    <div class="ui-card p-5 space-y-2.5" style="border-color:color-mix(in srgb, var(--accent) 45%, var(--border))">
+      <h2 class="text-lg font-medium" style="color:var(--ink)">Who Should Skip / Field Safety &amp; Limitations</h2>
+      <p>This workbench is strictly calibrated for <strong style="color:var(--ink)">1/2" through 1-1/4" EMT and 1/2" through 1" IMC/Rigid manual hand benders</strong>. Do <strong>not</strong> use these deducts for electric/hydraulic benders (such as Greenlee 555/854 or mechanical Chicago benders), PVC heat-blanket bends, or non-standard radius shoes — always follow the machine manufacturer&apos;s bend chart.</p>
+      <p>Final conduit routing, 360° cumulative bend limits (NEC § 358.26, § 342.26, § 344.26), and conductor fill must always be verified against the official adopted NFPA 70 edition and your local Authority Having Jurisdiction (AHJ).</p>
+    </div>
+
+    <div class="ui-card p-5 space-y-2.5">
+      <h2 class="text-lg font-medium" style="color:var(--ink)">Authoritative Standards &amp; Manufacturer References</h2>
+      <ul class="space-y-1.5 font-mono text-xs">
+        <li>▸ <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer" class="underline text-accent-readable">NFPA 70 — National Electrical Code (NEC Chapter 9 &amp; Articles 342/344/358) ↗</a></li>
+        <li>▸ <a href="https://www.kleintools.com/catalog/conduit-benders" target="_blank" rel="noopener noreferrer" class="underline text-accent-readable">Klein Tools — Benfield Conduit Bending Specifications ↗</a></li>
+        <li>▸ <a href="https://www.greenlee.com/us/en/hand-benders" target="_blank" rel="noopener noreferrer" class="underline text-accent-readable">Greenlee — Site-Rite Hand Bender Take-Up &amp; Deduct Tables ↗</a></li>
+        <li>▸ <a href="https://www.idealind.com/us/en/category/tools-and-supplies/conduit-benders.html" target="_blank" rel="noopener noreferrer" class="underline text-accent-readable">IDEAL Industries — Ductile Iron EMT Bender Reference ↗</a></li>
+      </ul>
+    </div>
+
+    <p>Questions, bender shoe requests, or field feedback? Reach us at <a href={`mailto:${SITE.email}`} class="font-semibold text-accent-readable underline">{SITE.email}</a>. Reader-supported via transparent partner links routed through <code>/api/go</code>.</p>
+  </section>
+</BaseLayout>

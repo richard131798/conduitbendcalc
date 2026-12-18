@@ -1,0 +1,26 @@
+# ConduitBendCalc
+
+> NEC Electrician Conduit Bending Calculator & 1/16" Tape-Measure Blueprint Workbench for EMT, IMC, and Rigid (RMC) Conduit.
+
+## Core Tools & Hubs
+- [Home Workbench](https://conduitbendcalc.com/): Answer-First multiplier/deduct quick reference + live interactive SVG conduit bending calculator
+- [Full-Screen Calculator Studio](https://conduitbendcalc.com/calculator/): Interactive 5-mode conduit calculator (Offset, 90° Stub, 3-Pt Saddle, 4-Pt Saddle, Rolling Offset) with 1/16" fractions and 1200x630 PNG Jobsite Cards
+- [Bend Calculators Hub](https://conduitbendcalc.com/bends/): Offset, 90-Degree Stub, 3-Point Saddle, 4-Point Saddle, and Rolling Offset guides
+- [Reference Charts Hub](https://conduitbendcalc.com/charts/): Offset Multiplier Chart (10°–60°), EMT/IMC/Rigid Stub Deduct Chart, Shrinkage Chart, and NEC 40% Conduit Fill Chart
+- [EMT Trade Sizes Hub](https://conduitbendcalc.com/sizes/): 1/2", 3/4", 1", and 1-1/4" EMT bending deducts, gain, OD/ID, and NEC fill limits
+- [Field Bending Guides](https://conduitbendcalc.com/guides/): Step-by-step guides for 30° offsets, 3-point saddles, rolling offsets, EMT vs IMC/Rigid take-up, and preventing dog-legs
+- [NEC Technical Specs](https://conduitbendcalc.com/specs/): NFPA 70 Chapter 9 & Article 358/342/344 specifications
+
+## Legal & Policies
+- [About](https://conduitbendcalc.com/about/): Editorial standards and NEC methodology
+- [Privacy](https://conduitbendcalc.com/privacy/): Privacy and cookie policy
+- [Terms](https://conduitbendcalc.com/terms/): Terms of service
+- [Refund & Disclosure](https://conduitbendcalc.com/refund/): Refund policy and affiliate disclosure
+
+## Agentic & MCP Discovery
+- [AI Catalog (ARD 1.0)](https://conduitbendcalc.com/.well-known/ai-catalog.json): Machine-readable catalog of read-only MCP resources
+- [MCP Server Card](https://conduitbendcalc.com/mcp/server-card): Tool schemas (`calculate_conduit_bend`) and Streamable HTTP transport metadata
+- [Read-Only MCP Endpoint](https://conduitbendcalc.com/mcp): JSON-RPC 2.0 Streamable HTTP endpoint (`tools/list`, `tools/call`)
+
+## Contact
+- Email: help@conduitbendcalc.com

@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConduitWorkbench from '../components/ConduitWorkbench.astro';
+import AffiliateShowcase from '../components/AffiliateShowcase.astro';
+import { SITE } from '../config/site';
+import { BENDS_DOCS } from '../data/bends-data';
+import { CHARTS_DOCS } from '../data/charts-data';
+import { SIZES_DOCS } from '../data/sizes-data';
+import { GUIDES_DOCS } from '../data/guides-data';
+
+const faqs = [
+  {
+    q: 'What are the standard EMT 90-degree stub-up deducts?',
+    a: 'Standard hand-bender 90-degree stub-up deducts (take-up) across Klein, IDEAL, and Greenlee shoes are 5 inches for 1/2-inch EMT, 6 inches for 3/4-inch EMT, 8 inches for 1-inch EMT, and 11 inches for 1-1/4-inch EMT.'
+  },
+  {
+    q: 'What is the offset multiplier and shrinkage for a 30-degree bend?',
+    a: 'A 30-degree offset uses an exact 2.0× multiplier for center-to-center mark spacing and shrinks by 1/4 inch (0.25 inches) per inch of offset height. For a 6-inch offset, space marks 12 inches apart and add 1-1/2 inches of shrinkage.'
+  },
+  {
+    q: 'Does ConduitBendCalc output 1/16-inch tape-measure fractions?',
+    a: 'Yes. Every bend spacing, shrinkage, deduct, gain, and tape-measure mark (M1 through M4) outputs both nearest 1/16-inch fractional inches (such as 14-7/16") and decimal inches/millimeters simultaneously.'
+  },
+  {
+    q: 'How does the NEC 360-degree bend limit work?',
+    a: 'Under NEC NFPA 70 § 358.26 (EMT), § 342.26 (IMC), and § 344.26 (RMC), total bends in any conduit run between pull points (boxes or conduit bodies) cannot exceed 360 degrees. Our workbench tracks cumulative run degrees automatically.'
+  }
+];
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  description: SITE.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Conduit Bending Calculator: 1/16-In Marks + NEC Charts"
+  description="Free NEC electrician conduit bending calculator for EMT, IMC, and Rigid. Compute offsets, 90° stubs, saddles, and rolling offsets with 1/16-in marks."
+  canonical={`${SITE.url}/`}
+  jsonLd={[appLd, breadcrumbLd, faqLd]}
+>
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 space-y-10">
+    <!-- Compact Industrial Hero + Answer-First Quick-Reference Strip -->
+    <section class="space-y-5" data-track-sec="home_hero">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-[6px] border" style="background:var(--surface-alt);border-color:var(--border);color:var(--muted)">
+            <span class="h-1.5 w-1.5 rounded-full" style="background:var(--accent)"></span>
+            NEC NFPA 70 Chapter 9 · Klein / IDEAL / Greenlee Specs
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-medium tracking-tight leading-[1.08]" style="color:var(--ink)">
+            Precision Conduit Bending Calculator &amp; 1/16&quot; Tape Marks
+          </h1>
+          <p class="text-sm sm:text-base leading-relaxed" style="color:var(--muted)">
+            Lay out EMT, IMC, and Rigid offsets, 90° stub-ups, 3-point &amp; 4-point saddles, and rolling offsets with live SVG technical blueprints, automatic shrinkage compensation, and NEC 360° limit checks.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="/calculator/" class="ui-btn-primary spring-press px-4 py-2 text-xs sm:text-sm font-mono">
+            Full-Screen Studio →
+          </a>
+          <a href="/charts/offset-multiplier-chart/" class="ui-btn-outline spring-press px-3.5 py-2 text-xs sm:text-sm font-mono">
+            Multiplier Chart
+          </a>
+        </div>
+      </div>
+
+      <!-- Answer-First Quick-Reference Strip (Instant Jobsite Lookup Above Fold) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="ui-card px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider" style="color:var(--muted)">30° Offset Rule</div>
+          <div class="font-mono text-sm sm:text-base font-bold text-accent-readable mt-0.5">2.0× · 1/4&quot;/in Shrink</div>
+        </div>
+        <div class="ui-card px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider" style="color:var(--muted)">22.5° Offset Rule</div>
+          <div class="font-mono text-sm sm:text-base font-bold text-accent-readable mt-0.5">2.6× · 3/16&quot;/in Shrink</div>
+        </div>
+        <div class="ui-card px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider" style="color:var(--muted)">EMT 90° Deducts</div>
+          <div class="font-mono text-sm sm:text-base font-bold mt-0.5" style="color:var(--ink)">5&quot; · 6&quot; · 8&quot; · 11&quot;</div>
+        </div>
+        <div class="ui-card px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider" style="color:var(--muted)">NEC § 358.26 Limit</div>
+          <div class="font-mono text-sm sm:text-base font-bold mt-0.5" style="color:var(--ink)">360° Max / Run</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive SVG Conduit Bending Workbench -->
+    <ConduitWorkbench initialMode="offset" initialSize="3-4" initialType="EMT" initialAngle={30} initialOffset={6} />
+
+    <!-- Master Quick-Reference Tables (Offset Multipliers + EMT Stub Deducts) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-track-sec="home_quick_tables">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-medium" style="color:var(--ink)">Offset Multiplier &amp; Shrinkage Table</h2>
+          <a href="/charts/offset-multiplier-chart/" class="font-mono text-xs text-accent-readable hover:underline">Full chart →</a>
+        </div>
+        <div class="ui-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>Angle</th>
+                  <th>Multiplier</th>
+                  <th>Shrink / in</th>
+                  <th>6&quot; Spacing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=offset&angle=10&offset=6" class="underline">10° →</a></td><td class="font-mono">6.0×</td><td class="font-mono">1/16&quot;</td><td class="font-mono">36&quot; (914.4 mm)</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=offset&angle=22.5&offset=6" class="underline">22.5° →</a></td><td class="font-mono">2.6×</td><td class="font-mono">3/16&quot;</td><td class="font-mono">15-5/8&quot; (396.2 mm)</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=offset&angle=30&offset=6" class="underline">30° →</a></td><td class="font-mono">2.0×</td><td class="font-mono">1/4&quot;</td><td class="font-mono">12&quot; (304.8 mm)</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=offset&angle=45&offset=6" class="underline">45° →</a></td><td class="font-mono">1.4×</td><td class="font-mono">3/8&quot;</td><td class="font-mono">8-3/8&quot; (213.4 mm)</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=offset&angle=60&offset=6" class="underline">60° →</a></td><td class="font-mono">1.2×</td><td class="font-mono">1/2&quot;</td><td class="font-mono">7-3/16&quot; (182.9 mm)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-medium" style="color:var(--ink)">EMT / IMC / Rigid 90° Deduct &amp; Gain</h2>
+          <a href="/charts/emt-stub-deduct-chart/" class="font-mono text-xs text-accent-readable hover:underline">Full chart →</a>
+        </div>
+        <div class="ui-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>EMT Deduct</th>
+                  <th>IMC/RMC</th>
+                  <th>EMT Gain</th>
+                  <th>#12 THHN (40%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=stub90&size=1-2&type=EMT&stub=18" class="underline">1/2&quot; →</a></td><td class="font-mono">5&quot;</td><td class="font-mono">6&quot;</td><td class="font-mono">2-5/8&quot;</td><td class="font-mono">9 wires</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=stub90&size=3-4&type=EMT&stub=18" class="underline">3/4&quot; →</a></td><td class="font-mono">6&quot;</td><td class="font-mono">8&quot;</td><td class="font-mono">3-1/4&quot;</td><td class="font-mono">16 wires</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=stub90&size=1&type=EMT&stub=24" class="underline">1&quot; →</a></td><td class="font-mono">8&quot;</td><td class="font-mono">11&quot;</td><td class="font-mono">4-1/4&quot;</td><td class="font-mono">26 wires</td></tr>
+                <tr><td class="font-mono font-bold text-accent-readable"><a href="/calculator/?mode=stub90&size=1-1-4&type=EMT&stub=24" class="underline">1-1/4&quot; →</a></td><td class="font-mono">11&quot;</td><td class="font-mono">12&quot;</td><td class="font-mono">5-3/4&quot;</td><td class="font-mono">45 wires</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Dedicated Bend Mode Hubs -->
+    <section class="space-y-4" data-track-sec="home_bends_hub">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-medium" style="color:var(--ink)">5 Electrician Bend Modes &amp; Calculators</h2>
+        <a href="/bends/" class="font-mono text-xs text-accent-readable hover:underline">All bend modes →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {BENDS_DOCS.map((doc) => (
+          <a href={`/bends/${doc.slug}/`} class="ui-card p-4 flex flex-col justify-between gap-2 group">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-accent-readable">{doc.slug.replace(/-/g, ' ')}</div>
+              <div class="font-medium text-sm mt-1 group-hover:text-[var(--accent)] transition-colors" style="color:var(--ink)">{doc.h1}</div>
+            </div>
+            <div class="font-mono text-[11px] text-accent-readable">Open specs →</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Charts, Trade Sizes & Field Guides Directory -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6" data-track-sec="home_directory">
+      <div class="ui-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-medium" style="color:var(--ink)">NEC Reference Charts</h2>
+          <a href="/charts/" class="font-mono text-xs text-accent-readable">All →</a>
+        </div>
+        <ul class="space-y-2 text-sm" style="color:var(--muted)">
+          {CHARTS_DOCS.map((c) => (
+            <li>
+              <a href={`/charts/${c.slug}/`} class="hover:text-[var(--ink)] flex items-center justify-between gap-2">
+                <span>{c.h1}</span>
+                <span class="font-mono text-accent-readable">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="ui-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-medium" style="color:var(--ink)">EMT Trade Size Specs</h2>
+          <a href="/sizes/" class="font-mono text-xs text-accent-readable">All →</a>
+        </div>
+        <ul class="space-y-2 text-sm" style="color:var(--muted)">
+          {SIZES_DOCS.map((s) => (
+            <li>
+              <a href={`/sizes/${s.slug}/`} class="hover:text-[var(--ink)] flex items-center justify-between gap-2">
+                <span>{s.h1}</span>
+                <span class="font-mono text-accent-readable">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="ui-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-medium" style="color:var(--ink)">Field Bending Guides</h2>
+          <a href="/guides/" class="font-mono text-xs text-accent-readable">All →</a>
+        </div>
+        <ul class="space-y-2 text-sm" style="color:var(--muted)">
+          {GUIDES_DOCS.map((g) => (
+            <li>
+              <a href={`/guides/${g.slug}/`} class="hover:text-[var(--ink)] flex items-center justify-between gap-2">
+                <span>{g.h1}</span>
+                <span class="font-mono text-accent-readable">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Field Verification & NEC 360° Warning -->
+    <section class="ui-card p-5 sm:p-6 space-y-3" data-track-sec="home_nec_verification">
+      <h2 class="text-xl font-medium" style="color:var(--ink)">Field Verification &amp; NEC 2026 Bending Compliance</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">
+        Every calculation on ConduitBendCalc uses verified NEC NFPA 70 Chapter 9 specifications alongside standardized Klein Tools, IDEAL Industries, and Greenlee hand-bender take-up geometry. Before cutting finished sticks of 3/4-inch or 1-inch EMT, verify these three non-negotiable jobsite checks:
+      </p>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm" style="color:var(--muted)">
+        <li class="rounded-[8px] border p-3.5" style="background:var(--bg);border-color:var(--border)">
+          <strong class="block font-mono text-accent-readable mb-1">NEC § 358.26 (360° Cap)</strong>
+          Never exceed 360 total degrees of bends between pull boxes or conduit bodies. A 4-point 45° saddle alone consumes 180°.
+        </li>
+        <li class="rounded-[8px] border p-3.5" style="background:var(--bg);border-color:var(--border)">
+          <strong class="block font-mono text-accent-readable mb-1">Shoe Deduct Matching</strong>
+          Hand-bending 1/2&quot; or 3/4&quot; IMC/Rigid requires stepping up one EMT shoe size (6&quot; and 8&quot; deducts respectively).
+        </li>
+        <li class="rounded-[8px] border p-3.5" style="background:var(--bg);border-color:var(--border)">
+          <strong class="block font-mono text-accent-readable mb-1">Who Should Skip / Limitations</strong>
+          Calibrated strictly for 1/2&quot;–1-1/4&quot; manual hand benders. Do not use for hydraulic power benders (555/854) or PVC heat bends; always follow local AHJ rules.
+        </li>
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t text-xs" style="border-color:var(--border);color:var(--muted)">
+        <span class="font-mono text-[10px] uppercase tracking-wider">Verified Standards:</span>
+        <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">NFPA 70 (NEC) ↗</a>
+        <a href="https://www.kleintools.com/catalog/conduit-benders" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">Klein Tools Specs ↗</a>
+        <a href="https://www.greenlee.com/us/en/hand-benders" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">Greenlee Bending Guide ↗</a>
+        <a href="https://www.idealind.com/us/en/category/tools-and-supplies/conduit-benders.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">IDEAL EMT Deducts ↗</a>
+      </div>
+    </section>
+
+    <!-- Trade Affiliates -->
+    <AffiliateShowcase
+      heading="Top Electrician Benders & Jobsite Layout Gear (2026)"
+      subheading="Vetted cast-iron benders, magnetic 1/16-inch fractional tapes, and official NFPA 70 NEC handbooks."
+      sourceTag="home_workbench"
+    />
+
+    <!-- FAQ -->
+    <section class="space-y-3" data-track-sec="home_faq">
+      <h2 class="text-2xl font-medium" style="color:var(--ink)">Conduit Bending FAQ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {faqs.map((faq) => (
+          <details class="ui-card p-4">
+            <summary class="cursor-pointer font-medium text-sm sm:text-base flex items-center justify-between gap-4" style="color:var(--ink)">
+              <span>{faq.q}</span>
+              <span class="font-mono text-accent-readable shrink-0">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed" style="color:var(--muted)">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

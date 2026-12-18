@@ -1,0 +1,47 @@
+---
+import ConduitHubPage from '../../components/ConduitHubPage.astro';
+import { GUIDES_DOCS } from '../../data/guides-data';
+---
+
+<ConduitHubPage
+  path="/guides/"
+  title="Conduit Bending Field Guides: Offsets, Saddles & NEC"
+  description="Practical electrician field guides for bending 30° offsets, 3-point saddles, 3D rolling offsets, EMT vs IMC/Rigid take-ups, and preventing dog-legs."
+  h1="Electrician Conduit Bending Field Guides"
+  badge="Step-by-Step Jobsite Playbooks · NEC 2026"
+  quickAnswer="Follow field-tested commercial bending walkthroughs covering 30-degree offsets, 45° Rim-Notch 3-point saddles, Pythagorean rolling offsets, EMT vs. Rigid shoe pairing, and zero-dog-leg plane alignment."
+  docs={GUIDES_DOCS}
+  table={{
+    caption: 'Field Guide Quick Index & Key Trade Constants (2026)',
+    headers: ['Field Skill', 'Core Constant', 'Bender Reference Point', 'NEC Code Section'],
+    rows: [
+      ['30° Offset Bend', '2.0× spacing · 1/4"/in shrink', 'Front Arrow (180° flip)', 'NEC § 358.26 (60°)'],
+      ['3-Point Saddle (45°)', '±2.5× outer · 3/16"/in shrink', 'Rim Notch Center + Arrow Outer', 'NEC § 358.26 (90°)'],
+      ['Rolling Offset', 'True = √(Rise² + Roll²)', 'Bend dead-flat, roll in air', 'NEC § 358.26 (60°)'],
+      ['EMT vs IMC/Rigid', 'Step up 1 EMT shoe for Rigid', 'Dual-stamped iron shoe only', 'NEC § 358 / 342 / 344'],
+      ['Zero Dog-Leg Plane', '≤ 1° axial twist tolerance', 'Magnetic No-Dog Level + 360° mark', 'NEC § 110.12 / 358.24'],
+    ],
+  }}
+  introParagraphs={[
+    'Clean, plumb, ripple-free conduit work separates professional commercial wiremen from beginners. These field guides translate raw trigonometry into repeatable muscle memory: which mark to bend first, which shoe symbol (Arrow, Rim Notch, or Star Point) to align, and how to prevent costly dog-legs (>2° axial twist) on exposed electrical room racks.',
+    'Every guide includes NEC 2023 Article 358/342/344 limits (360° max total bends, 40% conductor fill for 3+ wires, 5"/6"/8"/11" EMT deducts, and 1°–3° springback checks) paired with a pre-loaded link into our interactive SVG Conduit Bending Calculator so you can plug in exact jobsite measurements and export a 1200×630 PNG bend card in seconds.'
+  ]}
+  takeaways={[
+    'Always wrap pencil marks 360° around the conduit circumference so alignment stays visible after rotating 180°.',
+    'Apply heavy downward foot pressure on the bender heel rather than reefing on the handle to prevent flat spots and kinks.',
+    'Clamp a magnetic no-dog level to the pipe tail on every multi-bend offset or saddle to lock both bends into one plane.',
+    'Verify springback (1° to 3°) on one scrap bend whenever switching conduit batches, wall thicknesses, or bender brands.',
+    'Never exceed 360° total bends between pull boxes — budget your run degrees before cutting the first stick.'
+  ]}
+  copySummary="Field Guides: 30° Offset (2.0x, 1/4 shrink), 3-Pt Saddle (Rim Notch 45° first, ±2.5x outer), Rolling Offset (sqrt(Rise^2+Roll^2)), IMC/Rigid (step up 1 EMT shoe), No-Dog Level."
+  faqs={[
+    {
+      q: 'What is the fastest way for an apprentice to avoid dog-leg offsets?',
+      a: 'Clamp a $25 magnetic no-dog level onto the straight end of the conduit before making Bend 1, then rotate the conduit 180° until the bubble centers dead-level before pulling Bend 2.'
+    },
+    {
+      q: 'Why do commercial electricians prefer 30-degree offsets over 45-degree offsets?',
+      a: 'A 30-degree offset uses clean 2.0× mental math, shrinks 1/4 inch per inch, consumes only 60° of the NEC 360° limit, and pulls wire far easier than a 45-degree offset.'
+    }
+  ]}
+/>

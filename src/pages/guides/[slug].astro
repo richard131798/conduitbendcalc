@@ -1,0 +1,15 @@
+---
+import ConduitArticlePage from '../../components/ConduitArticlePage.astro';
+import { GUIDES_DOCS } from '../../data/guides-data';
+
+export function getStaticPaths() {
+  return GUIDES_DOCS.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+---
+
+<ConduitArticlePage doc={doc} />
